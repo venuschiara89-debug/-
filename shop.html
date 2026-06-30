@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ร้านหมวกแม่มดฝึกหัด | บริการเกม</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0d14;
+    --bg2: #13131f;
+    --bg3: #1a1a2e;
+    --surface: #1e1e30;
+    --surface2: #252538;
+    --border: #2e2e48;
+    --accent: #7c5cfc;
+    --accent2: #a78bfa;
+    --accent3: #c4b5fd;
+    --gold: #f59e0b;
+    --green: #10b981;
+    --red: #ef4444;
+    --cyan: #06b6d4;
+    --text: #e8e8f0;
+    --text2: #9898b8;
+    --text3: #5a5a7a;
+    --radius: 12px;
+    --radius-lg: 18px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Sans Thai', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.6;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(13,13,20,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 24px;
+    height: 60px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-logo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700; font-size: 16px;
+    color: var(--accent2);
+    display: flex; align-items: center; gap: 8px;
+    cursor: pointer;
+  }
+  .nav-logo span { font-size: 20px; }
+  .nav-links { display: flex; gap: 4px; align-items: center; }
+  .nav-links a {
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-size: 14px;
+    color: var(--text2);
+    cursor: pointer;
+    transition: all .2s;
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .nav-links a:hover, .nav-links a.active { color: var(--text); background: var(--surface); }
+  .nav-right { display: flex; align-items: center; gap: 10px; }
+  .btn-login {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    padding: 7px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex; align-items: center; gap: 6px;
+    font-family: 'Noto Sans Thai', sans-serif;
+    transition: opacity .2s;
+  }
+  .btn-login:hover { opacity: .85; }
+  .user-chip {
+    display: flex; align-items: center; gap: 8px;
+    background: var(--surface);
+    border-radius: 20px;
+    padding: 4px 12px 4px 4px;
+    cursor: pointer;
+  }
+  .user-chip img { width: 28px; height: 28px; border-radius: 50%; }
+  .user-chip span { font-size: 13px; font-weight: 600; }
+  .btn-logout {
+    background: none; border: 1px solid var(--border);
+    color: var(--text2); padding: 6px 12px; border-radius: 8px;
+    font-size: 12px; cursor: pointer; font-family: 'Noto Sans Thai', sans-serif;
+    transition: all .2s;
+  }
+  .btn-logout:hover { border-color: var(--red); color: var(--red); }
+
+  /* PAGES */
+  .page { display: none; padding-top: 60px; min-height: 100vh; }
+  .page.active { display: block; }
+
+  /* === HOME === */
+  .hero {
+    position: relative;
+    padding: 80px 24px 60px;
+    text-align: center;
+    overflow: hidden;
+  }
+  .hero-glow {
+    position: absolute; top: -100px; left: 50%; transform: translateX(-50%);
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(124,92,252,.25) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(124,92,252,.15);
+    border: 1px solid rgba(124,92,252,.3);
+    color: var(--accent3);
+    padding: 5px 14px; border-radius: 20px;
+    font-size: 12px; font-weight: 600;
+    margin-bottom: 20px;
+    letter-spacing: .5px;
+  }
+  .hero h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(32px, 6vw, 56px);
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 16px;
+  }
+  .hero h1 .hl {
+    background: linear-gradient(135deg, var(--accent2), var(--cyan));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .hero p {
+    color: var(--text2); font-size: 16px; max-width: 480px; margin: 0 auto 32px;
+  }
+  .hero-cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--accent);
+    color: #fff; border: none;
+    padding: 12px 28px; border-radius: 10px;
+    font-size: 15px; font-weight: 700;
+    cursor: pointer; font-family: 'Noto Sans Thai', sans-serif;
+    transition: all .2s;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .btn-primary:hover { background: #6d4ef0; transform: translateY(-1px); }
+  .btn-secondary {
+    background: var(--surface); color: var(--text);
+    border: 1px solid var(--border);
+    padding: 12px 24px; border-radius: 10px;
+    font-size: 15px; font-weight: 600;
+    cursor: pointer; font-family: 'Noto Sans Thai', sans-serif;
+    transition: all .2s;
+  }
+  .btn-secondary:hover { border-color: var(--accent); }
+
+  .stats-row {
+    display: flex; justify-content: center; gap: 40px; flex-wrap: wrap;
+    padding: 32px 24px;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    margin: 0 24px;
+  }
+  .stat { text-align: center; }
+  .stat .num {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 28px; font-weight: 700;
+    color: var(--accent2);
+  }
+  .stat .lbl { font-size: 12px; color: var(--text2); margin-top: 2px; }
+
+  /* SERVICES */
+  .section { padding: 56px 24px; max-width: 1000px; margin: 0 auto; }
+  .section-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 22px; font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .section-sub { color: var(--text2); font-size: 14px; margin-bottom: 28px; }
+
+  .service-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+  }
+  .service-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 28px;
+    transition: all .25s;
+    cursor: pointer;
+  }
+  .service-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 32px rgba(124,92,252,.15);
+  }
+  .service-icon {
+    font-size: 36px; margin-bottom: 14px;
+    display: flex;
+  }
+  .service-card h3 {
+    font-size: 17px; font-weight: 700; margin-bottom: 8px;
+  }
+  .service-card p {
+    font-size: 13px; color: var(--text2); line-height: 1.65; margin-bottom: 16px;
+  }
+  .service-tag {
+    display: inline-block;
+    background: rgba(124,92,252,.12);
+    border: 1px solid rgba(124,92,252,.25);
+    color: var(--accent3);
+    padding: 3px 10px; border-radius: 6px;
+    font-size: 11px; font-weight: 600;
+  }
+  .service-tag.gold {
+    background: rgba(245,158,11,.1);
+    border-color: rgba(245,158,11,.3);
+    color: var(--gold);
+  }
+  .service-tag.cyan {
+    background: rgba(6,182,212,.1);
+    border-color: rgba(6,182,212,.3);
+    color: var(--cyan);
+  }
+
+  /* PRICE TABLE */
+  .price-section { padding: 0 24px 56px; max-width: 1000px; margin: 0 auto; }
+  .price-tabs {
+    display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap;
+  }
+  .price-tab {
+    padding: 7px 18px; border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface); color: var(--text2);
+    font-size: 13px; font-weight: 600; cursor: pointer;
+    font-family: 'Noto Sans Thai', sans-serif;
+    transition: all .2s;
+  }
+  .price-tab.active, .price-tab:hover {
+    background: var(--accent); color: #fff; border-color: var(--accent);
+  }
+  .price-table {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+  .price-table table { width: 100%; border-collapse: collapse; }
+  .price-table th {
+    background: var(--bg3);
+    padding: 12px 16px; text-align: left;
+    font-size: 12px; color: var(--text2); font-weight: 600;
+    letter-spacing: .5px; text-transform: uppercase;
+  }
+  .price-table td {
+    padding: 14px 16px;
+    font-size: 14px;
+    border-top: 1px solid var(--border);
+  }
+  .price-table tr:hover td { background: var(--surface2); }
+  .price-badge {
+    display: inline-block;
+    padding: 2px 8px; border-radius: 5px;
+    font-size: 11px; font-weight: 600;
+  }
+  .price-badge.popular { background: rgba(124,92,252,.2); color: var(--accent2); }
+  .price-badge.best { background: rgba(245,158,11,.2); color: var(--gold); }
+  .price-badge.new { background: rgba(16,185,129,.2); color: var(--green); }
+
+  /* === BOOK === */
+  .book-container {
+    max-width: 600px; margin: 0 auto; padding: 40px 24px;
+  }
+  .book-header { margin-bottom: 28px; }
+  .book-header h2 { font-family: 'Space Grotesk', sans-serif; font-size: 24px; margin-bottom: 6px; }
+  .book-header p { color: var(--text2); font-size: 14px; }
+
+  .step-indicator {
+    display: flex; gap: 8px; align-items: center; margin-bottom: 28px;
+  }
+  .step {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 13px; color: var(--text3);
+  }
+  .step .num {
+    width: 24px; height: 24px; border-radius: 50%;
+    background: var(--surface); border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 700;
+  }
+  .step.active { color: var(--text); }
+  .step.active .num { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .step.done .num { background: var(--green); border-color: var(--green); color: #fff; }
+  .step-line { flex: 1; height: 1px; background: var(--border); }
+
+  .form-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+  }
+  .form-group { margin-bottom: 18px; }
+  .form-group label {
+    display: block; font-size: 13px; font-weight: 600;
+    color: var(--text2); margin-bottom: 7px;
+  }
+  .form-group input, .form-group select, .form-group textarea {
+    width: 100%;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 14px;
+    color: var(--text);
+    font-size: 14px;
+    font-family: 'Noto Sans Thai', sans-serif;
+    transition: border-color .2s;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    outline: none; border-color: var(--accent);
+  }
+  .form-group textarea { resize: vertical; min-height: 80px; }
+  .form-group select option { background: var(--bg2); }
+
+  .service-picker {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+    margin-bottom: 18px;
+  }
+  .service-pick {
+    border: 1.5px solid var(--border);
+    border-radius: 10px; padding: 14px 10px;
+    text-align: center; cursor: pointer;
+    transition: all .2s;
+    background: var(--bg2);
+  }
+  .service-pick:hover { border-color: var(--accent2); }
+  .service-pick.selected { border-color: var(--accent); background: rgba(124,92,252,.1); }
+  .service-pick .icon { font-size: 24px; margin-bottom: 6px; }
+  .service-pick .name { font-size: 12px; font-weight: 600; color: var(--text2); }
+  .service-pick.selected .name { color: var(--accent2); }
+
+  .price-calc {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 18px;
+  }
+  .price-calc .row {
+    display: flex; justify-content: space-between;
+    font-size: 13px; color: var(--text2);
+    margin-bottom: 6px;
+  }
+  .price-calc .total {
+    display: flex; justify-content: space-between;
+    font-size: 16px; font-weight: 700; color: var(--text);
+    padding-top: 10px; border-top: 1px solid var(--border);
+    margin-top: 4px;
+  }
+  .price-calc .total span:last-child { color: var(--accent2); }
+
+  .btn-submit {
+    width: 100%;
+    background: var(--accent);
+    color: #fff; border: none;
+    padding: 13px; border-radius: 10px;
+    font-size: 15px; font-weight: 700;
+    cursor: pointer; font-family: 'Noto Sans Thai', sans-serif;
+    transition: all .2s;
+  }
+  .btn-submit:hover { background: #6d4ef0; }
+  .btn-submit:disabled { opacity: .4; cursor: not-allowed; }
+
+  /* === HISTORY === */
+  .history-container {
+    max-width: 700px; margin: 0 auto; padding: 40px 24px;
+  }
+  .history-header { margin-bottom: 24px; }
+  .history-header h2 { font-family: 'Space Grotesk', sans-serif; font-size: 24px; margin-bottom: 4px; }
+  .history-header p { color: var(--text2); font-size: 14px; }
+
+  .order-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    margin-bottom: 12px;
+    display: flex; align-items: center; gap: 16px;
+  }
+  .order-icon { font-size: 28px; flex-shrink: 0; }
+  .order-info { flex: 1; }
+  .order-info .title { font-weight: 600; font-size: 15px; margin-bottom: 3px; }
+  .order-info .meta { font-size: 12px; color: var(--text2); }
+  .order-status {
+    display: flex; flex-direction: column; align-items: flex-end; gap: 6px;
+  }
+  .status-badge {
+    padding: 3px 10px; border-radius: 6px;
+    font-size: 11px; font-weight: 700;
+  }
+  .status-badge.done { background: rgba(16,185,129,.15); color: var(--green); }
+  .status-badge.pending { background: rgba(245,158,11,.15); color: var(--gold); }
+  .status-badge.progress { background: rgba(124,92,252,.15); color: var(--accent2); }
+  .order-price { font-size: 14px; font-weight: 700; color: var(--accent2); }
+
+  .empty-state {
+    text-align: center; padding: 60px 24px;
+    color: var(--text3);
+  }
+  .empty-state .icon { font-size: 48px; margin-bottom: 12px; }
+  .empty-state p { font-size: 14px; }
+
+  /* === REVIEWS === */
+  .reviews-container {
+    max-width: 700px; margin: 0 auto; padding: 40px 24px;
+  }
+  .reviews-header { margin-bottom: 24px; }
+  .reviews-header h2 { font-family: 'Space Grotesk', sans-serif; font-size: 24px; margin-bottom: 4px; }
+  .review-summary {
+    display: flex; align-items: center; gap: 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 20px 24px;
+    margin-bottom: 24px;
+  }
+  .big-score {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 48px; font-weight: 700; color: var(--gold);
+    line-height: 1;
+  }
+  .stars-row { color: var(--gold); font-size: 20px; letter-spacing: 2px; }
+  .review-count { font-size: 13px; color: var(--text2); margin-top: 2px; }
+
+  .review-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    margin-bottom: 12px;
+  }
+  .review-top {
+    display: flex; align-items: center; gap: 12px; margin-bottom: 10px;
+  }
+  .review-avatar {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: var(--accent);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 15px; color: #fff;
+    flex-shrink: 0; overflow: hidden;
+  }
+  .review-avatar img { width: 100%; height: 100%; object-fit: cover; }
+  .review-meta .name { font-weight: 700; font-size: 14px; }
+  .review-meta .date { font-size: 11px; color: var(--text3); }
+  .review-stars { color: var(--gold); font-size: 13px; margin-left: auto; }
+  .review-text { font-size: 14px; color: var(--text2); line-height: 1.65; }
+
+  .review-form {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+    margin-bottom: 24px;
+  }
+  .review-form h4 { font-size: 15px; font-weight: 700; margin-bottom: 14px; }
+  .star-pick { display: flex; gap: 6px; margin-bottom: 14px; }
+  .star-pick span {
+    font-size: 24px; cursor: pointer;
+    filter: grayscale(1); opacity: .4;
+    transition: all .15s;
+  }
+  .star-pick span.on { filter: grayscale(0); opacity: 1; }
+
+  /* LOGIN MODAL */
+  .modal-overlay {
+    position: fixed; inset: 0; z-index: 200;
+    background: rgba(0,0,0,.7);
+    display: flex; align-items: center; justify-content: center;
+    padding: 24px;
+    opacity: 0; pointer-events: none; transition: opacity .2s;
+  }
+  .modal-overlay.open { opacity: 1; pointer-events: all; }
+  .modal {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 32px;
+    width: 100%; max-width: 400px;
+    transform: translateY(20px); transition: transform .2s;
+  }
+  .modal-overlay.open .modal { transform: translateY(0); }
+  .modal h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 20px; font-weight: 700; margin-bottom: 6px;
+  }
+  .modal p { font-size: 13px; color: var(--text2); margin-bottom: 22px; }
+  .discord-mock {
+    display: flex; gap: 12px; align-items: center;
+    margin-bottom: 20px;
+  }
+  .discord-mock input {
+    flex: 1;
+    background: var(--bg3); border: 1px solid var(--border);
+    border-radius: 8px; padding: 9px 12px;
+    color: var(--text); font-size: 14px;
+    font-family: 'Noto Sans Thai', sans-serif;
+  }
+  .discord-mock input:focus { outline: none; border-color: var(--accent); }
+  .btn-discord {
+    background: #5865f2; color: #fff; border: none;
+    padding: 9px 16px; border-radius: 8px;
+    font-size: 13px; font-weight: 600; cursor: pointer;
+    font-family: 'Noto Sans Thai', sans-serif;
+    white-space: nowrap;
+  }
+  .modal-note { font-size: 11px; color: var(--text3); text-align: center; }
+  .modal-close {
+    float: right; background: none; border: none;
+    color: var(--text2); font-size: 18px; cursor: pointer;
+    line-height: 1;
+  }
+
+  /* TOAST */
+  .toast {
+    position: fixed; bottom: 24px; right: 24px; z-index: 300;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 18px;
+    display: flex; align-items: center; gap: 10px;
+    font-size: 14px; font-weight: 500;
+    box-shadow: 0 8px 32px rgba(0,0,0,.4);
+    transform: translateY(80px); opacity: 0;
+    transition: all .3s;
+    max-width: 320px;
+  }
+  .toast.show { transform: translateY(0); opacity: 1; }
+  .toast.success { border-color: rgba(16,185,129,.4); }
+  .toast.success .toast-icon { color: var(--green); }
+  .toast.error { border-color: rgba(239,68,68,.4); }
+  .toast.error .toast-icon { color: var(--red); }
+
+  /* NAV PRICE */
+  .price-list-section { padding: 0 24px 56px; max-width: 1000px; margin: 0 auto; }
+
+  .notice {
+    background: rgba(245,158,11,.08);
+    border: 1px solid rgba(245,158,11,.25);
+    border-radius: 10px; padding: 12px 16px;
+    font-size: 13px; color: var(--gold);
+    margin-bottom: 28px;
+    display: flex; align-items: flex-start; gap: 8px;
+  }
+
+  @media (max-width: 600px) {
+    .service-picker { grid-template-columns: repeat(2, 1fr); }
+    .stats-row { gap: 24px; }
+    .nav-links a { font-size: 12px; padding: 6px 10px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo" onclick="goPage('home')">
+    <span>🧙‍♀️</span> ร้านหมวกแม่มดฝึกหัด
+  </div>
+  <div class="nav-links">
+    <a onclick="goPage('home')" id="nav-home" class="active">หน้าแรก</a>
+    <a onclick="goPage('book')" id="nav-book">จองบริการ</a>
+    <a onclick="goPage('history')" id="nav-history">ประวัติ</a>
+    <a onclick="goPage('reviews')" id="nav-reviews">รีวิว</a>
+  </div>
+  <div class="nav-right" id="nav-user-area">
+    <button class="btn-login" onclick="openLogin()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.74 19.74 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057c.003.02.014.04.028.054a19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.11 13.11 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z"/></svg>
+      เข้าสู่ระบบ
+    </button>
+  </div>
+</nav>
+
+<!-- LOGIN MODAL -->
+<div class="modal-overlay" id="loginModal" onclick="closeLoginOutside(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="closeLogin()">✕</button>
+    <h3>เข้าสู่ระบบ</h3>
+    <p>กรอก Discord Username เพื่อใช้งานระบบจองและดูประวัติ</p>
+    <div class="discord-mock">
+      <input id="discordInput" placeholder="Discord Username เช่น witch123" maxlength="32">
+      <button class="btn-discord" onclick="doLogin()">เข้าสู่ระบบ</button>
+    </div>
+    <p class="modal-note">ข้อมูลถูกบันทึกในเบราว์เซอร์ของคุณ ไม่มีการส่งข้อมูลออกไปภายนอก</p>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <span class="toast-icon" id="toastIcon">✅</span>
+  <span id="toastMsg"></span>
+</div>
+
+<!-- =================== HOME =================== -->
+<div class="page active" id="page-home">
+  <div class="hero">
+    <div class="hero-glow"></div>
+    <div class="hero-badge">✨ เปิดให้บริการทุกวัน</div>
+    <h1>บริการเกม<br><span class="hl">ครบ จบ ในที่เดียว</span></h1>
+    <p>ซื้อเงินเกม · กดหนังสือ · ฟาร์มของ ราคาถูก งานไว มีประกัน</p>
+    <div class="hero-cta">
+      <button class="btn-primary" onclick="goPage('book')">🛒 จองบริการเลย</button>
+      <button class="btn-secondary" onclick="goPage('reviews')">💬 ดูรีวิว</button>
+    </div>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat">
+      <div class="num" id="statOrders">0</div>
+      <div class="lbl">ออเดอร์สำเร็จ</div>
+    </div>
+    <div class="stat">
+      <div class="num" id="statReviews">0</div>
+      <div class="lbl">รีวิวทั้งหมด</div>
+    </div>
+    <div class="stat">
+      <div class="num">⭐ 5.0</div>
+      <div class="lbl">คะแนนเฉลี่ย</div>
+    </div>
+    <div class="stat">
+      <div class="num">24/7</div>
+      <div class="lbl">พร้อมให้บริการ</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">บริการของเรา</div>
+    <div class="section-sub">เลือกบริการที่ต้องการ ราคาชัดเจน ไม่มีค่าใช้จ่ายแอบแฝง</div>
+    <div class="service-grid">
+      <div class="service-card" onclick="startBook('money')">
+        <div class="service-icon">💰</div>
+        <h3>ซื้อเงินเกม</h3>
+        <p>เติมเงินในเกมได้ทันที ปลอดภัย มีสกุลเงินหลายชนิดให้เลือก ราคาดีกว่าคนอื่น</p>
+        <span class="service-tag gold">ยอดนิยม</span>
+      </div>
+      <div class="service-card" onclick="startBook('book')">
+        <div class="service-icon">📖</div>
+        <h3>กดหนังสือ / สกิล</h3>
+        <p>กดหนังสือ อัพสกิล คราฟท์สูตรต่างๆ ไม่ต้องรอนาน ทำให้เสร็จภายใน 24 ชม.</p>
+        <span class="service-tag cyan">รวดเร็ว</span>
+      </div>
+      <div class="service-card" onclick="startBook('farm')">
+        <div class="service-icon">⚔️</div>
+        <h3>ฟาร์มของ / EXP</h3>
+        <p>ฟาร์มไอเทม EXP เลเวลอัพ ด้วยทีมงานมืออาชีพ มีรายงานความคืบหน้า</p>
+        <span class="service-tag">มีประกัน</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="price-section">
+    <div class="section-title">ราคาบริการ</div>
+    <div class="section-sub">ราคาอัพเดทล่าสุด กรุณาติดต่อสอบถามก่อนจองหากไม่เห็นแพ็กเกจที่ต้องการ</div>
+    <div class="price-tabs">
+      <button class="price-tab active" onclick="switchTab('money',this)">💰 เงินเกม</button>
+      <button class="price-tab" onclick="switchTab('book',this)">📖 กดหนังสือ</button>
+      <button class="price-tab" onclick="switchTab('farm',this)">⚔️ ฟาร์มของ</button>
+    </div>
+    <div class="price-table" id="pricePanel">
+      <table>
+        <thead><tr><th>แพ็กเกจ</th><th>จำนวน</th><th>ราคา (บาท)</th><th></th></tr></thead>
+        <tbody id="priceBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- =================== BOOK =================== -->
+<div class="page" id="page-book">
+  <div class="book-container">
+    <div class="book-header">
+      <h2>🛒 จองบริการ</h2>
+      <p>กรอกข้อมูลให้ครบ ทีมงานจะติดต่อกลับทาง Discord</p>
+    </div>
+
+    <div id="loginGateBook" style="display:none">
+      <div class="empty-state">
+        <div class="icon">🔐</div>
+        <p style="margin-bottom:16px;">กรุณาเข้าสู่ระบบก่อนจองบริการ</p>
+        <button class="btn-primary" onclick="openLogin()">เข้าสู่ระบบ</button>
+      </div>
+    </div>
+
+    <div id="bookForm">
+      <div class="step-indicator">
+        <div class="step active" id="step1"><div class="num">1</div><span>เลือกบริการ</span></div>
+        <div class="step-line"></div>
+        <div class="step" id="step2"><div class="num">2</div><span>รายละเอียด</span></div>
+        <div class="step-line"></div>
+        <div class="step" id="step3"><div class="num">3</div><span>ยืนยัน</span></div>
+      </div>
+
+      <!-- Step 1 -->
+      <div id="bookStep1">
+        <div class="form-card">
+          <p style="font-size:14px;color:var(--text2);margin-bottom:14px;font-weight:600;">เลือกประเภทบริการ</p>
+          <div class="service-picker">
+            <div class="service-pick" onclick="selectService('money',this)" id="pick-money">
+              <div class="icon">💰</div>
+              <div class="name">ซื้อเงินเกม</div>
+            </div>
+            <div class="service-pick" onclick="selectService('book',this)" id="pick-book">
+              <div class="icon">📖</div>
+              <div class="name">กดหนังสือ</div>
+            </div>
+            <div class="service-pick" onclick="selectService('farm',this)" id="pick-farm">
+              <div class="icon">⚔️</div>
+              <div class="name">ฟาร์มของ</div>
+            </div>
+          </div>
+          <button class="btn-submit" id="nextStep1" onclick="goStep(2)" disabled>ถัดไป →</button>
+        </div>
+      </div>
+
+      <!-- Step 2 -->
+      <div id="bookStep2" style="display:none">
+        <div class="form-card">
+          <div class="form-group">
+            <label>ชื่อตัวละคร / ID ในเกม</label>
+            <input id="charName" placeholder="กรอกชื่อตัวละครหรือ ID">
+          </div>
+          <div class="form-group">
+            <label>แพ็กเกจที่ต้องการ</label>
+            <select id="packageSelect"></select>
+          </div>
+          <div class="form-group">
+            <label>Discord ที่ติดต่อได้</label>
+            <input id="contactDiscord" placeholder="Username Discord ของคุณ" readonly>
+          </div>
+          <div class="form-group">
+            <label>หมายเหตุเพิ่มเติม (ถ้ามี)</label>
+            <textarea id="bookNote" placeholder="รายละเอียดพิเศษ หรือช่วงเวลาที่ต้องการ..."></textarea>
+          </div>
+          <div class="price-calc" id="priceCalcBox" style="display:none">
+            <div class="row"><span id="calcService">บริการ</span><span id="calcPkg">-</span></div>
+            <div class="row"><span>ค่าบริการ</span><span id="calcBase">฿0</span></div>
+            <div class="total"><span>รวม</span><span id="calcTotal">฿0</span></div>
+          </div>
+          <div style="display:flex;gap:10px">
+            <button class="btn-secondary" style="flex:1;padding:12px;border-radius:10px;cursor:pointer;font-family:'Noto Sans Thai',sans-serif;font-size:14px" onclick="goStep(1)">← ย้อนกลับ</button>
+            <button class="btn-submit" style="flex:2" onclick="goStep(3)">ดูสรุป →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 3 -->
+      <div id="bookStep3" style="display:none">
+        <div class="form-card">
+          <p style="font-size:15px;font-weight:700;margin-bottom:16px;">📋 สรุปออเดอร์</p>
+          <div id="orderSummary" style="font-size:14px;color:var(--text2);line-height:2"></div>
+          <div style="margin-top:16px;padding:12px;background:rgba(245,158,11,.07);border:1px solid rgba(245,158,11,.2);border-radius:8px;font-size:12px;color:var(--gold)">
+            ⚠️ หลังกดยืนยัน ทีมงานจะติดต่อคุณผ่าน Discord ภายใน 30 นาที กรุณาตรวจสอบ Friend Request
+          </div>
+          <div style="display:flex;gap:10px;margin-top:16px">
+            <button class="btn-secondary" style="flex:1;padding:12px;border-radius:10px;cursor:pointer;font-family:'Noto Sans Thai',sans-serif;font-size:14px" onclick="goStep(2)">← แก้ไข</button>
+            <button class="btn-submit" style="flex:2" onclick="confirmOrder()">✅ ยืนยันจอง</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- =================== HISTORY =================== -->
+<div class="page" id="page-history">
+  <div class="history-container">
+    <div class="history-header">
+      <h2>📋 ประวัติออเดอร์</h2>
+      <p>ดูสถานะออเดอร์ทั้งหมดของคุณ</p>
+    </div>
+    <div id="historyContent"></div>
+  </div>
+</div>
+
+<!-- =================== REVIEWS =================== -->
+<div class="page" id="page-reviews">
+  <div class="reviews-container">
+    <div class="reviews-header">
+      <h2>💬 รีวิวจากลูกค้า</h2>
+    </div>
+    <div class="review-summary">
+      <div class="big-score" id="avgScore">5.0</div>
+      <div>
+        <div class="stars-row">★★★★★</div>
+        <div class="review-count" id="revCount">0 รีวิว</div>
+      </div>
+    </div>
+
+    <!-- write review -->
+    <div id="reviewFormBox" style="display:none">
+      <div class="review-form">
+        <h4>✍️ เขียนรีวิว</h4>
+        <div style="font-size:13px;color:var(--text2);margin-bottom:10px;">คะแนน</div>
+        <div class="star-pick" id="starPick">
+          <span onclick="setStar(1)">★</span>
+          <span onclick="setStar(2)">★</span>
+          <span onclick="setStar(3)">★</span>
+          <span onclick="setStar(4)">★</span>
+          <span onclick="setStar(5)">★</span>
+        </div>
+        <div class="form-group">
+          <textarea id="reviewText" placeholder="แชร์ประสบการณ์การใช้บริการ..." style="margin-top:0"></textarea>
+        </div>
+        <button class="btn-submit" onclick="submitReview()">ส่งรีวิว</button>
+      </div>
+    </div>
+    <div id="loginGateReview" style="display:none">
+      <div style="text-align:center;padding:20px 0 28px;color:var(--text2);font-size:14px">
+        <button class="btn-primary" style="margin:0 auto" onclick="openLogin()">เข้าสู่ระบบเพื่อเขียนรีวิว</button>
+      </div>
+    </div>
+
+    <div id="reviewList"></div>
+  </div>
+</div>
+
+<script>
+// ========== DATA ==========
+const PRICES = {
+  money: [
+    {name:'เงินเกม 1,000', qty:'1,000 Gold', price:29, badge:''},
+    {name:'เงินเกม 5,000', qty:'5,000 Gold', price:129, badge:'popular'},
+    {name:'เงินเกม 10,000', qty:'10,000 Gold', price:249, badge:'best'},
+    {name:'เงินเกม 50,000', qty:'50,000 Gold', price:999, badge:'best'},
+    {name:'เงินเกม 100,000', qty:'100,000 Gold', price:1799, badge:''},
+  ],
+  book: [
+    {name:'กดหนังสือ ×1', qty:'1 เล่ม', price:49, badge:''},
+    {name:'กดหนังสือ ×5', qty:'5 เล่ม', price:199, badge:'popular'},
+    {name:'กดหนังสือ ×10', qty:'10 เล่ม', price:349, badge:'best'},
+    {name:'กดหนังสือ ×20', qty:'20 เล่ม', price:599, badge:'best'},
+    {name:'แพ็กคราฟท์', qty:'Craft Set', price:199, badge:'new'},
+  ],
+  farm: [
+    {name:'ฟาร์ม 1 ชม.', qty:'1 ชั่วโมง', price:59, badge:''},
+    {name:'ฟาร์ม 3 ชม.', qty:'3 ชั่วโมง', price:149, badge:'popular'},
+    {name:'ฟาร์ม 6 ชม.', qty:'6 ชั่วโมง', price:269, badge:'best'},
+    {name:'ฟาร์มทั้งวัน', qty:'24 ชั่วโมง', price:799, badge:'best'},
+    {name:'ฟาร์ม EXP Pack', qty:'เหมา EXP', price:349, badge:'new'},
+  ]
+};
+
+const SERVICE_LABEL = {money:'💰 ซื้อเงินเกม', book:'📖 กดหนังสือ', farm:'⚔️ ฟาร์มของ'};
+
+// ========== STATE ==========
+let currentUser = null;
+let selectedService = null;
+let selectedStar = 5;
+let currentPriceTab = 'money';
+
+// ========== INIT ==========
+window.onload = function() {
+  const saved = localStorage.getItem('wh_user');
+  if (saved) currentUser = JSON.parse(saved);
+  updateNavUser();
+  renderPriceTable('money');
+  renderStats();
+  renderReviews();
+  renderHistory();
+
+  // Check URL hash
+  const hash = location.hash.replace('#','');
+  if (hash && document.getElementById('page-'+hash)) goPage(hash);
+};
+
+// ========== NAV ==========
+function goPage(p) {
+  document.querySelectorAll('.page').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.nav-links a').forEach(el => el.classList.remove('active'));
+  document.getElementById('page-'+p).classList.add('active');
+  document.getElementById('nav-'+p).classList.add('active');
+  window.scrollTo(0,0);
+
+  if (p === 'book') renderBookPage();
+  if (p === 'history') renderHistory();
+  if (p === 'reviews') renderReviews();
+  if (p === 'home') renderStats();
+}
+
+// ========== LOGIN ==========
+function openLogin() {
+  document.getElementById('loginModal').classList.add('open');
+  setTimeout(() => document.getElementById('discordInput').focus(), 200);
+}
+function closeLogin() { document.getElementById('loginModal').classList.remove('open'); }
+function closeLoginOutside(e) { if (e.target.id === 'loginModal') closeLogin(); }
+
+function doLogin() {
+  const u = document.getElementById('discordInput').value.trim();
+  if (!u) { showToast('กรอก Discord Username ก่อนนะ 👀','error'); return; }
+  const colors = ['#7c5cfc','#10b981','#f59e0b','#ef4444','#06b6d4'];
+  const color = colors[Math.floor(Math.random()*colors.length)];
+  currentUser = { name: u, color };
+  localStorage.setItem('wh_user', JSON.stringify(currentUser));
+  updateNavUser();
+  closeLogin();
+  showToast('ยินดีต้อนรับ ' + u + ' 🎉','success');
+  renderBookPage();
+  renderHistory();
+  renderReviews();
+}
+
+function doLogout() {
+  currentUser = null;
+  localStorage.removeItem('wh_user');
+  updateNavUser();
+  showToast('ออกจากระบบแล้ว','success');
+  renderBookPage();
+  renderHistory();
+  renderReviews();
+}
+
+function updateNavUser() {
+  const area = document.getElementById('nav-user-area');
+  if (currentUser) {
+    area.innerHTML = `
+      <div class="user-chip">
+        <div style="width:28px;height:28px;border-radius:50%;background:${currentUser.color};display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff">${currentUser.name[0].toUpperCase()}</div>
+        <span>${currentUser.name}</span>
+      </div>
+      <button class="btn-logout" onclick="doLogout()">ออก</button>`;
+  } else {
+    area.innerHTML = `<button class="btn-login" onclick="openLogin()"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.74 19.74 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057c.003.02.014.04.028.054a19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.11 13.11 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z"/></svg>เข้าสู่ระบบ</button>`;
+  }
+}
+
+// ========== PRICE TABLE ==========
+function renderPriceTable(type) {
+  currentPriceTab = type;
+  const body = document.getElementById('priceBody');
+  const badgeMap = {popular:'🔥 ยอดนิยม', best:'⭐ คุ้มสุด', new:'✨ ใหม่'};
+  body.innerHTML = PRICES[type].map(r => `
+    <tr>
+      <td style="font-weight:600">${r.name}</td>
+      <td style="color:var(--text2)">${r.qty}</td>
+      <td style="font-weight:700;color:var(--accent2)">฿${r.price.toLocaleString()}</td>
+      <td>${r.badge ? `<span class="price-badge ${r.badge}">${badgeMap[r.badge]||r.badge}</span>` : ''}</td>
+    </tr>`).join('');
+}
+
+function switchTab(type, el) {
+  document.querySelectorAll('.price-tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  renderPriceTable(type);
+}
+
+// ========== STATS ==========
+function renderStats() {
+  const orders = getOrders();
+  const reviews = getReviews();
+  document.getElementById('statOrders').textContent = orders.length;
+  document.getElementById('statReviews').textContent = reviews.length;
+}
+
+// ========== BOOK ==========
+function startBook(svc) { goPage('book'); setTimeout(() => { selectService(svc, document.getElementById('pick-'+svc)); }, 100); }
+
+function renderBookPage() {
+  if (!currentUser) {
+    document.getElementById('loginGateBook').style.display = 'block';
+    document.getElementById('bookForm').style.display = 'none';
+  } else {
+    document.getElementById('loginGateBook').style.display = 'none';
+    document.getElementById('bookForm').style.display = 'block';
+    document.getElementById('contactDiscord').value = currentUser.name;
+    goStep(1);
+  }
+}
+
+function selectService(svc, el) {
+  document.querySelectorAll('.service-pick').forEach(e => e.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedService = svc;
+  document.getElementById('nextStep1').disabled = false;
+}
+
+function goStep(n) {
+  [1,2,3].forEach(i => {
+    document.getElementById('bookStep'+i).style.display = i===n ? 'block' : 'none';
+    const s = document.getElementById('step'+i);
+    s.classList.remove('active','done');
+    if (i < n) s.classList.add('done');
+    if (i === n) s.classList.add('active');
+  });
+
+  if (n === 2 && selectedService) {
+    // populate packages
+    const sel = document.getElementById('packageSelect');
+    sel.innerHTML = PRICES[selectedService].map((p,i) => `<option value="${i}">฿${p.price} — ${p.name}</option>`).join('');
+    sel.onchange = updateCalc;
+    updateCalc();
+  }
+  if (n === 3) buildSummary();
+}
+
+function updateCalc() {
+  if (!selectedService) return;
+  const idx = parseInt(document.getElementById('packageSelect').value);
+  const pkg = PRICES[selectedService][idx];
+  if (!pkg) return;
+  document.getElementById('priceCalcBox').style.display = 'block';
+  document.getElementById('calcService').textContent = SERVICE_LABEL[selectedService];
+  document.getElementById('calcPkg').textContent = pkg.name;
+  document.getElementById('calcBase').textContent = '฿'+pkg.price.toLocaleString();
+  document.getElementById('calcTotal').textContent = '฿'+pkg.price.toLocaleString();
+}
+
+function buildSummary() {
+  const idx = parseInt(document.getElementById('packageSelect').value);
+  const pkg = PRICES[selectedService][idx];
+  const char = document.getElementById('charName').value || '(ไม่ระบุ)';
+  const note = document.getElementById('bookNote').value || '-';
+  document.getElementById('orderSummary').innerHTML = `
+    <table style="width:100%;border-collapse:collapse">
+      <tr><td style="color:var(--text3);width:130px">บริการ</td><td style="font-weight:600">${SERVICE_LABEL[selectedService]}</td></tr>
+      <tr><td style="color:var(--text3)">แพ็กเกจ</td><td style="font-weight:600">${pkg.name}</td></tr>
+      <tr><td style="color:var(--text3)">จำนวน</td><td>${pkg.qty}</td></tr>
+      <tr><td style="color:var(--text3)">ตัวละคร</td><td>${char}</td></tr>
+      <tr><td style="color:var(--text3)">Discord</td><td>${currentUser.name}</td></tr>
+      <tr><td style="color:var(--text3)">หมายเหตุ</td><td>${note}</td></tr>
+      <tr><td style="color:var(--text3)">ราคารวม</td><td style="font-weight:700;color:var(--accent2);font-size:18px">฿${pkg.price.toLocaleString()}</td></tr>
+    </table>`;
+}
+
+function confirmOrder() {
+  const idx = parseInt(document.getElementById('packageSelect').value);
+  const pkg = PRICES[selectedService][idx];
+  const order = {
+    id: 'ORD'+Date.now(),
+    service: selectedService,
+    serviceLabel: SERVICE_LABEL[selectedService],
+    package: pkg.name,
+    qty: pkg.qty,
+    price: pkg.price,
+    char: document.getElementById('charName').value || '',
+    note: document.getElementById('bookNote').value || '',
+    discord: currentUser.name,
+    date: new Date().toLocaleDateString('th-TH'),
+    status: 'pending'
+  };
+  const orders = getOrders();
+  orders.unshift(order);
+  localStorage.setItem('wh_orders', JSON.stringify(orders));
+  renderStats();
+  showToast('จองสำเร็จ! รอทีมงานติดต่อกลับ 📩','success');
+  setTimeout(() => goPage('history'), 1200);
+}
+
+// ========== HISTORY ==========
+function getOrders() { return JSON.parse(localStorage.getItem('wh_orders') || '[]'); }
+
+function renderHistory() {
+  const el = document.getElementById('historyContent');
+  if (!currentUser) {
+    el.innerHTML = `<div class="empty-state"><div class="icon">🔐</div><p style="margin-bottom:16px">เข้าสู่ระบบเพื่อดูประวัติ</p><button class="btn-primary" onclick="openLogin()">เข้าสู่ระบบ</button></div>`;
+    return;
+  }
+  const orders = getOrders().filter(o => o.discord === currentUser.name);
+  if (!orders.length) {
+    el.innerHTML = `<div class="empty-state"><div class="icon">📭</div><p>ยังไม่มีออเดอร์</p></div>`;
+    return;
+  }
+  const statusMap = {pending:'⏳ รอดำเนินการ', progress:'🔄 กำลังดำเนินการ', done:'✅ สำเร็จ'};
+  const statusClass = {pending:'pending', progress:'progress', done:'done'};
+  const icons = {money:'💰', book:'📖', farm:'⚔️'};
+  el.innerHTML = orders.map(o => `
+    <div class="order-card">
+      <div class="order-icon">${icons[o.service]||'🎮'}</div>
+      <div class="order-info">
+        <div class="title">${o.package}</div>
+        <div class="meta">${o.serviceLabel} · ${o.date} · ${o.id}</div>
+      </div>
+      <div class="order-status">
+        <span class="status-badge ${statusClass[o.status]}">${statusMap[o.status]}</span>
+        <span class="order-price">฿${o.price.toLocaleString()}</span>
+      </div>
+    </div>`).join('');
+}
+
+// ========== REVIEWS ==========
+function getReviews() { return JSON.parse(localStorage.getItem('wh_reviews') || '[]'); }
+
+const SEED_REVIEWS = [
+  {name:'Yodruk', text:'ร้านนี้ดีมากค่ะ ทีมงานตอบไว งานเสร็จเร็วกว่าที่บอกด้วย 👍', stars:5, date:'30/06/2026', color:'#7c5cfc'},
+  {name:'MagicWitch99', text:'ซื้อเงินเกมไป 5,000 Gold ได้รับเร็วมาก ไม่ถึง 10 นาทีเลย เริ่ดสุดๆ', stars:5, date:'29/06/2026', color:'#10b981'},
+  {name:'DarkKnight', text:'กดหนังสือ 10 เล่มในคืนเดียว ทีมงานใจดีมาก ราคาก็โอเค จ้างอีกแน่นอน', stars:5, date:'28/06/2026', color:'#f59e0b'},
+  {name:'CutePanda', text:'ฟาร์มทั้งวัน ตื่นมาเวลอัพไปเยอะมาก คุ้มค่ามากๆ ขอบคุณทีมงานนะคะ', stars:5, date:'27/06/2026', color:'#ef4444'},
+];
+
+function renderReviews() {
+  const reviews = [...getReviews(), ...SEED_REVIEWS];
+  document.getElementById('revCount').textContent = reviews.length + ' รีวิว';
+
+  // show form or login gate
+  if (currentUser) {
+    document.getElementById('reviewFormBox').style.display = 'block';
+    document.getElementById('loginGateReview').style.display = 'none';
+  } else {
+    document.getElementById('reviewFormBox').style.display = 'none';
+    document.getElementById('loginGateReview').style.display = 'block';
+  }
+
+  document.getElementById('reviewList').innerHTML = reviews.map(r => `
+    <div class="review-card">
+      <div class="review-top">
+        <div class="review-avatar" style="background:${r.color||'#7c5cfc'}">${r.name[0].toUpperCase()}</div>
+        <div class="review-meta">
+          <div class="name">${r.name}</div>
+          <div class="date">${r.date}</div>
+        </div>
+        <div class="review-stars">${'★'.repeat(r.stars)}</div>
+      </div>
+      <div class="review-text">${r.text}</div>
+    </div>`).join('');
+}
+
+function setStar(n) {
+  selectedStar = n;
+  document.querySelectorAll('#starPick span').forEach((s,i) => s.classList.toggle('on', i < n));
+}
+// init stars
+document.querySelectorAll('#starPick span').forEach(s => s.classList.add('on'));
+
+function submitReview() {
+  if (!currentUser) { openLogin(); return; }
+  const txt = document.getElementById('reviewText').value.trim();
+  if (!txt) { showToast('กรอกข้อความรีวิวด้วยนะ 📝','error'); return; }
+  const reviews = getReviews();
+  reviews.unshift({
+    name: currentUser.name,
+    text: txt, stars: selectedStar,
+    date: new Date().toLocaleDateString('th-TH'),
+    color: currentUser.color
+  });
+  localStorage.setItem('wh_reviews', JSON.stringify(reviews));
+  document.getElementById('reviewText').value = '';
+  setStar(5);
+  renderReviews();
+  renderStats();
+  showToast('ขอบคุณสำหรับรีวิว! 🌟','success');
+}
+
+// ========== TOAST ==========
+let toastTimer;
+function showToast(msg, type='success') {
+  const t = document.getElementById('toast');
+  document.getElementById('toastMsg').textContent = msg;
+  document.getElementById('toastIcon').textContent = type==='success' ? '✅' : '❌';
+  t.className = 'toast show ' + type;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 3200);
+}
+
+// Keyboard enter on login
+document.getElementById('discordInput').addEventListener('keydown', e => { if (e.key==='Enter') doLogin(); });
+</script>
+</body>
+</html>
